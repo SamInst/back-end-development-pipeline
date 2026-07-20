@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: esteira-postgres
+    environment:
+      POSTGRES_DB: esteira
+      POSTGRES_USER: esteira
+      POSTGRES_PASSWORD: esteira
+    ports:
+      - "5432:5432"
+    volumes:
+      - esteira-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U esteira -d esteira"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  esteira-pgdata:
